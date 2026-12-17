@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xao77论坛_xao77论坛社区交流_中文技术讨论社区</title>
+<meta name="description" content="xao77论坛是面向中文技术爱好者的交流社区，提供源码分享、工具评测、开发经验与资源下载，每日更新优质讨论内容。">
+<meta name="keywords" content="xao77论坛,xao77论坛社区,技术论坛,源码分享,资源下载">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="xao77论坛_xao77论坛社区交流_中文技术讨论社区">
+<meta property="og:description" content="xao77论坛是面向中文技术爱好者的交流社区，提供源码分享、工具评测、开发经验与资源下载。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-dark:#14445f;
+  --brand-light:#3a86b8;
+  --accent:#e07a2f;
+  --accent-soft:#fdf1e6;
+  --ink:#1b2a35;
+  --ink-soft:#4a5b66;
+  --line:#dfe6ec;
+  --bg:#f5f8fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,68,95,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.55rem;
+}
+.logo span.dot{
+  width:.85rem;height:.85rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-light),var(--accent));
+  display:inline-block;
+}
+nav.main-nav ul{
+  display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+}
+nav.main-nav a{
+  display:inline-block;padding:.5rem .8rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.95rem;font-weight:600;transition:.2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--accent-soft);color:var(--brand-dark);text-decoration:none}
+.menu-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:1rem;cursor:pointer;
+}
+.search-box{display:flex;gap:.4rem;align-items:center}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .75rem;font-size:.9rem;
+  width:11rem;background:#fff;color:var(--ink);
+}
+.search-box button{
+  border:0;border-radius:10px;background:var(--brand);color:#fff;padding:.5rem .9rem;
+  font-size:.9rem;cursor:pointer;font-weight:600;transition:.2s;
+}
+.search-box button:hover{background:var(--brand-dark)}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,var(--brand-light));
+  color:#fff;padding:3.2rem 0 2.8rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-6vw;top:-4vw;width:34vw;height:34vw;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:.2rem 0 .8rem;font-weight:800}
+.hero p{color:rgba(255,255,255,.92);font-size:1.02rem;max-width:36rem;margin:0 0 1.3rem}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:.82rem;padding:.22rem .7rem;border-radius:999px;margin-bottom:.5rem;
+}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.65rem 1.2rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  transition:.22s;border:1px solid transparent;cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c96a22;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);
+  padding:1.1rem;backdrop-filter:blur(4px);
+}
+.hero-card h2{font-size:1rem;margin:.1rem 0 .7rem;font-weight:700}
+.hero-card ul{margin:0;padding-left:1.1rem;font-size:.9rem;color:rgba(255,255,255,.94)}
+.hero-card li{margin:.3rem 0}
+
+/* sections */
+section{padding:3rem 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{margin-bottom:1.6rem}
+.sec-head h2{font-size:clamp(1.3rem,2.6vw,1.75rem);margin:0 0 .45rem;color:var(--brand-dark)}
+.sec-head p{margin:0;color:var(--ink-soft);max-width:44rem}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.2rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.6rem;color:var(--brand);font-weight:800}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+
+/* cards grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(20,68,95,.16)}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card .body{padding:1rem 1.1rem 1.2rem;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:1.02rem;margin:.35rem 0 .5rem;color:var(--brand-dark)}
+.card p{font-size:.9rem;color:var(--ink-soft);margin:0 0 .9rem;flex:1}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);background:#e9f2f8;border-radius:6px;padding:.15rem .55rem}
+.meta{display:flex;gap:.7rem;font-size:.78rem;color:#7b8a95;flex-wrap:wrap;margin-top:.5rem}
+.card-actions{display:flex;gap:.5rem;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.32rem .62rem;font-size:.8rem;
+  color:var(--ink-soft);cursor:pointer;transition:.18s;font-weight:600;
+}
+.act:hover{border-color:var(--brand-light);color:var(--brand);background:#f2f8fc}
+.act.liked{color:#fff;background:var(--accent);border-color:var(--accent)}
+.act.saved{color:#fff;background:var(--brand);border-color:var(--brand)}
+
+/* filter */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .95rem;font-size:.86rem;
+  cursor:pointer;color:var(--ink-soft);font-weight:600;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* list */
+.news-list{display:grid;gap:.8rem}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem;
+  display:flex;gap:1rem;align-items:flex-start;transition:.2s;
+}
+.news-item:hover{border-color:var(--brand-light);box-shadow:var(--shadow)}
+.news-item .date{
+  min-width:4.6rem;text-align:center;color:var(--brand);font-weight:800;font-size:.85rem;line-height:1.4;
+  background:#e9f2f8;border-radius:9px;padding:.35rem .2rem;
+}
+.news-item h3{margin:0 0 .25rem;font-size:1rem;color:var(--brand-dark)}
+.news-item p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:.95rem 1.1rem;font-size:.98rem;font-weight:700;
+  color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f6fafd}
+.faq-q .arrow{transition:.25s;color:var(--accent);font-weight:800}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;font-size:.9rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:.9rem}
+.faq-item.open .faq-a{display:block}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.about-grid .txt p{color:var(--ink-soft);font-size:.95rem}
+.checklist{list-style:none;padding:0;margin:1rem 0 0}
+.checklist li{position:relative;padding-left:1.6rem;margin:.5rem 0;font-size:.92rem;color:var(--ink-soft)}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800;
+}
+
+/* footer */
+footer.site{
+  background:var(--brand-dark);color:rgba(255,255,255,.86);padding:2.4rem 0 1.4rem;font-size:.88rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .6rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:.3rem 0}
+footer a{color:rgba(255,255,255,.82)}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:1.6rem;padding-top:.9rem;font-size:.8rem;color:rgba(255,255,255,.62)}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:5rem;transform:translateX(-50%) translateY(1.2rem);
+  background:var(--brand-dark);color:#fff;padding:.65rem 1.2rem;border-radius:11px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(20,68,95,.32);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--accent)}
+
+.empty-tip{grid-column:1/-1;text-align:center;color:#8193a0;padding:1.6rem;font-size:.92rem}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.4rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:inline-block}
+  nav.main-nav{display:none;width:100%}
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;gap:0;border-top:1px solid var(--line);margin-top:.6rem;padding-top:.5rem}
+  nav.main-nav a{display:block;padding:.65rem .4rem}
+  .nav-bar{flex-wrap:wrap}
+  .search-box{order:3;width:100%;margin-top:.6rem}
+  .search-box input{flex:1;width:auto}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .news-item{flex-direction:column;gap:.5rem}
+  .news-item .date{min-width:auto;padding:.2rem .7rem;align-self:flex-start}
+  section{padding:2.2rem 0}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"xao77论坛",
+  "alternateName":"xao77论坛社区",
+  "url":"https://www.xao77.example/",
+  "description":"xao77论坛是面向中文技术爱好者的交流社区，提供源码分享、工具评测、开发经验与资源下载。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"xao77论坛",
+    "slogan":"分享、讨论、共同成长"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.xao77.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="dot"></span>xao77论坛</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hot">热门话题</a></li>
+        <li><a href="#topics">分版专区</a></li>
+        <li><a href="#news">社区动态</a></li>
+        <li><a href="#guide">新手指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#about">关于xao77论坛</a></li>
+      </ul>
+    </nav>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="搜索帖子/标签" aria-label="搜索帖子">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">中文技术交流社区 · 每日更新</span>
+        <h1>xao77论坛：让每一次分享都被认真回应</h1>
+        <p>xao77论坛是一个以源码分享、工具评测与开发经验为核心的中文社区。这里聚集了前端、后端、运维、移动开发与独立开发者，围绕真实项目展开讨论，把零散的经验沉淀成可复用的知识。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#topics">浏览分版专区</a>
+          <a class="btn btn-ghost" href="#guide">新手入门指引</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>今日社区速览</h2>
+        <ul>
+          <li>新增技术帖 128 篇，含 46 篇带完整源码</li>
+          <li>工具评测版更新 9 篇，覆盖构建与调试</li>
+          <li>问答区待解答问题 24 条，欢迎认领</li>
+          <li>本周精选：轻量级状态管理方案对比</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="hot">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Hot Topics</span>
+        <h2>本期热门讨论</h2>
+        <p>以下话题来自 xao77论坛 近期讨论热度较高的帖子，涵盖工程实践、性能优化与工具选型，均附有作者心得与讨论记录。</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>12.8万</b><span>注册成员</span></div>
+        <div class="stat"><b>36.4万</b><span>历史主题</span></div>
+        <div class="stat"><b>214万</b><span>累计回复</span></div>
+        <div class="stat"><b>9,300</b><span>精选源码帖</span></div>
+      </div>
+
+      <div class="grid-3" id="hotGrid" style="margin-top:1.6rem">
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/xao77a/640/360" alt="xao77论坛用户展示前端模块化重构的代码界面">
+          <div class="body">
+            <span class="tag">前端开发</span>
+            <h3>模块化重构的三种落地路径对比</h3>
+            <p>针对中大型项目，拆包粒度、依赖边界与构建速度之间如何取舍？作者用三个真实仓库做了对照实验，并给出可迁移的评估清单。</p>
+            <div class="meta"><span>作者：林砚</span><span>回复 87</span><span>浏览 4,206</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="128">♡ 128</button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-label="模块化重构的三种落地路径对比">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/xao77b/640/360" alt="xao77论坛运维版块展示服务器监控与日志分析面板">
+          <div class="body">
+            <span class="tag">运维实践</span>
+            <h3>日志采集方案的低成本选型思路</h3>
+            <p>小团队没有专职运维时，如何在自建与托管之间找到平衡？帖子从采集端、存储压缩与告警链路三部分拆解，附压测数据。</p>
+            <div class="meta"><span>作者：周则</span><span>回复 63</span><span>浏览 3,180</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="96">♡ 96</button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-label="日志采集方案的低成本选型思路">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/xao77c/640/360" alt="xao77论坛用户撰写的移动端适配笔记与设备测试截图">
+          <div class="body">
+            <span class="tag">移动适配</span>
+            <h3>一套 CSS 变量搞定多端主题切换</h3>
+            <p>从设计变量到运行时切换，作者把常见坑位逐条列出：图标亮度、表单控件配色、深色模式下的对比度校验，全部给出可复现代码。</p>
+            <div class="meta"><span>作者：苏迟</span><span>回复 74</span><span>浏览 5,022</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="152">♡ 152</button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-label="一套 CSS 变量搞定多端主题切换">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/xao77d/640/360" alt="xao77论坛资源区展示开源项目文档与下载说明页">
+          <div class="body">
+            <span class="tag">资源分享</span>
+            <h3>个人开源项目的文档化模板</h3>
+            <p>README 不只是说明文件，更是项目的第一道门槛。作者分享了一套经过 6 个项目打磨的文档骨架，包含贡献指引与版本记录规范。</p>
+            <div class="meta"><span>作者：陆宁</span><span>回复 55</span><span>浏览 2,744</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="88">♡ 88</button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-label="个人开源项目的文档化模板">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/xao77e/640/360" alt="xao77论坛用户进行接口性能压测的终端界面截图">
+          <div class="body">
+            <span class="tag">后端性能</span>
+            <h3>接口响应毛刺排查的通用流程</h3>
+            <p>从监控曲线定位到线程池饱和，作者复盘了一次线上抖动事件，总结出四步排查法，适合作为团队内部的处理手册。</p>
+            <div class="meta"><span>作者：韩叙</span><span>回复 91</span><span>浏览 4,930</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="134">♡ 134</button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-label="接口响应毛刺排查的通用流程">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://picsum.photos/seed/xao77f/640/360" alt="xao77论坛编辑团队整理的开发工具评测清单配图">
+          <div class="body">
+            <span class="tag">工具评测</span>
+            <h3>构建工具实测：速度之外更要看生态</h3>
+            <p>冷启动、热更新与插件兼容性是取舍重点。作者在相同项目上跑了三套方案，给出面向不同团队规模的推荐组合。</p>
+            <div class="meta"><span>作者：叶青禾</span><span>回复 68</span><span>浏览 3,612</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="110">♡ 110</button>
+              <button class="act save">☆ 收藏</button>
+              <button class="act copy" data-label="构建工具实测：速度之外更要看生态">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Boards</span>
+        <h2>分版专区：按主题找到同路人</h2>
+        <p>xao77论坛 将内容划分为若干清晰板块，方便成员快速定位感兴趣的方向。点击标签可筛选下方的精选主题。</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="frontend">前端开发</button>
+        <button class="chip" data-cat="backend">后端架构</button>
+        <button class="chip" data-cat="devops">运维与部署</button>
+        <button class="chip" data-cat="tools">工具与效率</button>
+        <button class="chip" data-cat="share">资源分享</button>
+      </div>
+
+      <div class="grid-3" id="topicGrid">
+
+        <article class="card" data-cat="frontend">
+          <img src="https://picsum.photos/seed/xao77g/640/360" alt="前端开发版块用户绘制组件库设计规范示意图">
+          <div class="body">
+            <span class="tag">前端开发</span>
+            <h3>组件库设计规范如何避免过度抽象</h3>
+            <p>组件拆分太细会拉高维护成本，太粗又难以复用。本帖讨论属性设计、插槽边界与版本兼容策略，并附一组评审清单。</p>
+            <div class="meta"><span>作者：沈知白</span><span>阅读 2,310</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="61">♡ 61</button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="backend">
+          <img src="https://picsum.photos/seed/xao77h/640/360" alt="后端架构版块讨论缓存一致性方案的流程配图">
+          <div class="body">
+            <span class="tag">后端架构</span>
+            <h3>缓存一致性方案在业务中的取舍</h3>
+            <p>从延时双删到订阅失效，作者对比了三种常见策略在读写比例不同场景下的表现，并给出落地时的降级预案。</p>
+            <div class="meta"><span>作者：顾承安</span><span>阅读 3,044</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="74">♡ 74</button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="devops">
+          <img src="https://picsum.photos/seed/xao77i/640/360" alt="运维与部署版块展示流水线配置与发布看板">
+          <div class="body">
+            <span class="tag">运维与部署</span>
+            <h3>发布流水线的回滚设计要点</h3>
+            <p>回滚不是简单的版本倒带。作者梳理了数据迁移、配置开关与灰度流量的协同方式，让发布失败后的恢复过程可控可预期。</p>
+            <div class="meta"><span>作者：程羽</span><span>阅读 2,566</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="69">♡ 69</button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tools">
+          <img src="https://picsum.photos/seed/xao77j/640/360" alt="工具与效率版块展示编辑器插件配置与快捷键表">
+          <div class="body">
+            <span class="tag">工具与效率</span>
+            <h3>让调试效率翻倍的编辑器配置</h3>
+            <p>帖主整理了自己长期使用的配置集合，重点在断点条件、日志片段与多文件跳转，说明每项配置解决的具体问题。</p>
+            <div class="meta"><span>作者：白一舟</span><span>阅读 4,118</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="102">♡ 102</button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="share">
+          <img src="https://picsum.photos/seed/xao77k/640/360" alt="资源分享版块展示文档模板与学习路线图">
+          <div class="body">
+            <span class="tag">资源分享</span>
+            <h3>从零到上线的学习路线图整理</h3>
+            <p>面向转行与自学人群，按基础、项目、协作三个阶段安排学习节奏，每阶段附推荐练习与自我检验标准。</p>
+            <div class="meta"><span>作者：温言</span><span>阅读 3,876</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="119">♡ 119</button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="frontend">
+          <img src="https://picsum.photos/seed/xao77l/640/360" alt="前端开发版块展示网页性能指标优化前后对比图">
+          <div class="body">
+            <span class="tag">前端开发</span>
+            <h3>图片加载策略对首屏体验的影响</h3>
+            <p>延迟加载、占位图与响应式尺寸的配合方式决定了首屏观感。帖主用实测数据说明不同参数组合下的差异。</p>
+            <div class="meta"><span>作者：应和</span><span>阅读 2,930</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="83">♡ 83</button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip" style="display:none">没有匹配到相关主题，试试其他标签或关键词。</p>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Community News</span>
+        <h2>社区动态与近期活动</h2>
+        <p>xao77论坛 编辑部持续整理站内值得关注的进展，包括活动预告、版务说明与优质帖子推荐。</p>
+      </div>
+
+      <div class="news-list">
+        <div class="news-item">
+          <div class="date">12-03</div>
+          <div>
+            <h3>冬季主题征稿启动：今年你写过最满意的一段代码</h3>
+            <p>征稿面向全体成员，主题围绕代码可读性、重构与工程取舍。优秀投稿将在 xao77论坛 首页精选展示，并获得社区徽章。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="date">11-28</div>
+          <div>
+            <h3>问答区规则更新：鼓励补充“已解决原因”</h3>
+            <p>为提升内容复用率，问答帖解决后需补充最终方案说明。版主团队会为说明清晰的帖子加精选标记，方便后续检索。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="date">11-21</div>
+          <div>
+            <h3>工具评测区新增“实测数据”标签</h3>
+            <p>对于带有压测、对比实验或复现步骤的帖子，作者可申请该标签。标签旨在帮助读者快速辨别哪些结论具备可验证依据。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="date">11-14</div>
+          <div>
+            <h3>社区主题皮肤上线：新增夜间阅读模式</h3>
+            <p>新版阅读模式调整了代码块对比度与行距，减少长时间浏览的视觉负担，可在个人设置中自行切换。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="date">11-06</div>
+          <div>
+            <h3>线下技术沙龙回顾：小团队的工程效率实践</h3>
+            <p>本次沙龙围绕协作流程与自动化测试展开，现场整理了十二条可落地的改进建议，完整记录已发布在社区活动版块。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap about-grid">
+      <div class="txt">
+        <span class="eyebrow">Newbie Guide</span>
+        <h2>新手指南：怎样在 xao77论坛 获得更好体验</h2>
+        <p>刚加入 xao77论坛 的成员，最常遇到的问题不是找不到内容，而是不知道如何表达问题。一个好的提问，往往比答案更有价值。我们鼓励在发帖前先描述清楚环境、复现步骤与已尝试的方案。</p>
+        <p>社区同样珍视回答者的时间。提出问题后主动反馈结果，既是对帮助者的回应，也让后来者能从一条完整记录中直接受益。这样的循环，正是 xao77论坛 内容质量的根基。</p>
+        <ul class="checklist">
+          <li>发帖前先使用站内搜索，避免重复提问</li>
+          <li>技术问题附上最小复现示例与相关版本信息</li>
+          <li>分享资源时说明适用范围与已知限制</li>
+          <li>得到帮助后及时标注解决方案，方便他人检索</li>
+          <li>尊重他人劳动，转载内容标注来源</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://picsum.photos/seed/xao77m/720/520" alt="xao77论坛新手指南页面配图：成员在社区中交流讨论技术问题">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于 xao77论坛 的常见问题</h2>
+        <p>以下问题来自成员反馈较多的内容，若仍有疑问可在问答区发帖说明具体情况。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何注册并完善自己的社区资料？<span class="arrow">+</span></button>
+          <div class="faq-a">在首页右上角进入注册流程，填写常用邮箱并完成验证即可。建议注册后补充兴趣方向与常用技术栈，系统会据此优化首页内容推荐，也能让其他成员更快了解你的背景。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">帖子被标记为“待补充”是什么原因？<span class="arrow">+</span></button>
+          <div class="faq-a">通常是因为内容缺少必要条件，例如提问未说明环境、分享未说明适用范围。版主会给出具体提示，补充后再次提交即可恢复正常展示。该机制的目的是减少无效浏览。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何申请加入认证作者计划？<span class="arrow">+</span></button>
+          <div class="faq-a">当你连续发布多篇高质量内容并获得社区认可后，可在个人主页看到申请入口。审核关注内容的原创性、可复现性与表达清晰度，通过后会获得专栏权限与内容曝光支持。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">站内资源下载有使用限制吗？<span class="arrow">+</span></button>
+          <div class="faq-a">社区资源均由作者自愿分享，请遵守作者在帖内标注的授权说明。禁止将资源用于商业转售或二次分发，如发现违规使用可通过举报入口反馈，编辑部会核实处理。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">遇到不友善言论应该怎么办？<span class="arrow">+</span></button>
+          <div class="faq-a">社区倡导就事论事的讨论氛围。若遇到人身攻击或明显误导内容，请点击帖子中的举报按钮并简要说明情况。举报信息仅版主可见，我们会尽快核查并给出处理结果。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">About</span>
+        <h2>关于 xao77论坛</h2>
+        <p>xao77论坛 自建立起坚持以内容质量为核心，鼓励成员把踩过的坑写下来，把跑通的方案讲清楚。我们相信，认真记录的讨论会持续为后来者创造价值。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <img src="https://picsum.photos/seed/xao77n/720/405" alt="xao77论坛编辑部成员讨论社区内容建设的场景">
+          <div class="body">
+            <h3>我们的内容准则</h3>
+            <p>坚持原创表达，鼓励附带验证过程；反对灌水与抄袭；对广告与恶意引导保持严格治理。每一条准则的目的，都是让社区讨论保持可读与可信。</p>
+            <div class="meta"><span>编辑部 · 2026 年 12 月更新</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos/seed/xao77o/720/405" alt="xao77论坛成员在线上线下活动中交流开发经验的合影配图">
+          <div class="body">
+            <h3>成员与伙伴</h3>
+            <p>社区现有成员覆盖前端、后端、运维、测试与设计等多个方向。我们与多个开源项目维护者保持长期交流，共同推动技术经验的公开分享。</p>
+            <div class="meta"><span>合作与投稿联系方式见页脚</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>xao77论坛</h4>
+        <p>面向中文技术爱好者的交流社区，专注源码分享、工具评测与开发经验沉淀。欢迎每一位愿意认真分享的成员。</p>
+      </div>
+      <div>
+        <h4>社区导航</h4>
+        <ul>
+          <li><a href="#hot">热门话题</a></li>
+          <li><a href="#topics">分版专区</a></li>
+          <li><a href="#news">社区动态</a></li>
+          <li><a href="#guide">新手指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与反馈</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#top">回到首页</a></li>
+          <li><a href="#topics">内容举报说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与共建</h4>
+        <ul>
+          <li><a href="#guide">发帖规范</a></li>
+          <li><a href="#news">征稿活动</a></li>
+          <li><a href="#about">认证作者</a></li>
+          <li><a href="#guide">社区公约</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 xao77论坛 · 中文技术交流社区 · 内容由成员共同创作，转载请注明来源。</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">已复制链接</div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+
+  /* 点赞 / 收藏 / 复制 */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.classList.contains('like')){
+      var liked=t.classList.toggle('liked');
+      var base=parseInt(t.dataset.base,10)||0;
+      t.textContent=(liked?'♥ ':'♡ ')+(liked?base+1:base);
+    }
+    if(t.classList.contains('save')){
+      var saved=t.classList.toggle('saved');
+      t.textContent=(saved?'★ 已收藏':'☆ 收藏');
+      showToast(saved?'已加入收藏':'已取消收藏');
+    }
+    if(t.classList.contains('copy')){
+      var label=t.dataset.label||'xao77论坛内容';
+      var url=location.href.split('#')[0]+'#top';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).catch(function(){});
+      }
+      showToast('已复制：'+label);
+    }
+    if(t.classList.contains('faq-q')){
+      var item=t.closest('.faq-item');
+      var open=item.classList.toggle('open');
+      t.setAttribute('aria-expanded',open?'true':'false');
+    }
+  });
+
+  /* 标签筛选 */
+  var filters=document.getElementById('filters');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#topicGrid .card'));
+  var emptyTip=document.getElementById('emptyTip');
+  filters.addEventListener('click',function(e){
+    if(!e.target.classList.contains('chip'))return;
+    var cat=e.target.dataset.cat;
+    Array.prototype.forEach.call(filters.querySelectorAll('.chip'),function(c){c.classList.remove('active');});
+    e.target.classList.add('active');
+    var shown=0;
+    cards.forEach(function(card){
+      var ok=(cat==='all'||card.dataset.cat===cat);
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    emptyTip.style.display=shown?'none':'block';
+  });
+
+  /* 搜索过滤 */
+  var input=document.getElementById('searchInput'),btn=document.getElementById('searchBtn');
+  var allCards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function doSearch(){
+    var kw=input.value.trim().toLowerCase();
+    if(!kw){showToast('请输入关键词');return;}
+    var hits=0;
+    allCards.forEach(function(card){
+      var txt=card.textContent.toLowerCase();
+      var match=txt.indexOf(kw)>-1;
+      card.style.display=match?'':'none';
+      if(match)hits++;
+    });
+    showToast(hits>0?('找到 '+hits+' 条相关内容'):'暂无匹配内容，试试其他关键词');
+  }
+  btn.addEventListener('click',doSearch);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
